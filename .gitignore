@@ -11,6 +11,9 @@ skills/*
 !skills/learn/
 !skills/driving-apps-with-maestro/
 
+# macOS Finder metadata
+.DS_Store
+
 # IDE state (JetBrains); nothing in it is part of the setup
 .idea/
 
