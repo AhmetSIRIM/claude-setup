@@ -59,6 +59,7 @@
     "EXAMPLE_SERVICE_API_TOKEN": "<real values live only in the local ~/.claude/settings.json, filled from your secret store; every key here becomes an environment variable in each session>"
   },
   "autoConnectIde": true,
+  "autoContinueAtUsageLimit": true,
   "alwaysThinkingEnabled": true,
   "showThinkingSummaries": true,
   "statusLine": {

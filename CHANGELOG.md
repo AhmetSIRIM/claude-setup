@@ -9,6 +9,8 @@
   `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS`.
 - `settings.template.json`: `attribution.sessionUrl` is off, so a web or Remote Control
   session adds no session link to a commit or a pull request.
+- `settings.template.json`: `autoContinueAtUsageLimit` is on, so an open session goes on
+  with its task after a usage limit resets.
 
 ### Changed
 - An autonomous run starts on the owner's word and runs in auto mode; the setup no
@@ -38,7 +40,8 @@ On every machine, then restart open sessions:
    - point the SessionStart hook at `~/go/bin/session-start-doctor`;
    - add `"CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"` to the `env` block;
    - set `remoteControlAtStartup` to `false`, and `inputNeededNotifEnabled` and
-     `agentPushNotifEnabled` to `true`.
+     `agentPushNotifEnabled` to `true`;
+   - set `autoContinueAtUsageLimit` to `true`.
 3. Remove the `~/.claude/hooks` symlink.
 4. Run `claude plugin uninstall <name>@claude-plugins-official` for each installed one of
    `firebase`, `typescript-lsp`, `jdtls-lsp`, `session-report`, and `frontend-design`.
