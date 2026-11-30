@@ -7,8 +7,6 @@
   reviewer starts clean", and "The model is named by role".
 - `rules/agent-teams.md`, with agent teams switched on in `settings.template.json` via
   `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS`.
-- `settings.template.json`: the `frontend-design` plugin, for the visual design of web
-  UI.
 - `settings.template.json`: `attribution.sessionUrl` is off, so a web or Remote Control
   session adds no session link to a commit or a pull request.
 
@@ -28,6 +26,8 @@
 ### Removed
 - `hooks/` and the `~/.claude/hooks` link: every hook is a Go command.
 - README, "Agent teams considered and held".
+- `settings.template.json`: the `firebase`, `typescript-lsp`, `jdtls-lsp`, and
+  `session-report` plugins.
 
 ### Hand steps
 On every machine, then restart open sessions:
@@ -40,7 +40,8 @@ On every machine, then restart open sessions:
    - set `remoteControlAtStartup` to `false`, and `inputNeededNotifEnabled` and
      `agentPushNotifEnabled` to `true`.
 3. Remove the `~/.claude/hooks` symlink.
-4. Run `/plugin install frontend-design@claude-plugins-official`.
+4. Run `claude plugin uninstall <name>@claude-plugins-official` for each installed one of
+   `firebase`, `typescript-lsp`, `jdtls-lsp`, `session-report`, and `frontend-design`.
 5. In the Desktop app, check that Settings > Claude Code > Connect new sessions to
    Remote Control is off. For phone pushes, sign in to the Claude mobile app with the
    same account and allow its notifications.
