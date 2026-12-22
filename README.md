@@ -20,7 +20,6 @@ identical across machines.
 |---|---|
 | `CLAUDE.template.md` | copy to `~/.claude/CLAUDE.md`, fill; stays local |
 | `rules/*.md` | symlinked as `~/.claude/rules/`; `kotlin.md` carries `paths:` scoping |
-| `skills/*/SKILL.md` | symlinked as `~/.claude/skills/` |
 | `ci/` | opencode CLI pin for the weekly digest; the workflow runs `npm ci --prefix ci` |
 | `tools/` | `npm ci --prefix tools`; `statusLine` in settings runs ccstatusline from here with `tools/ccstatusline.json` |
 | `settings.template.json` | copy to `~/.claude/settings.json`, fill `env` |
@@ -101,9 +100,9 @@ choices between files.
    git clone git@github.com:AhmetSIRIM/claude-setup.git ~/Projects/oss/claude-setup
    cd ~/Projects/oss/claude-setup
    ```
-2. Link the always-loaded pieces:
+2. Link the rules:
    ```bash
-   for i in rules skills; do ln -sfn "$PWD/$i" ~/.claude/$i; done
+   ln -sfn "$PWD/rules" ~/.claude/rules
    ```
 3. Copy the personal-instructions template and fill it in; it stays local:
    ```bash

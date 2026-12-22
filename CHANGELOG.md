@@ -30,6 +30,7 @@
 - README, "Agent teams considered and held".
 - `settings.template.json`: the `firebase`, `typescript-lsp`, `jdtls-lsp`, and
   `session-report` plugins.
+- `skills/` and the `~/.claude/skills` link step: the setup ships no skills.
 
 ### Hand steps
 On every machine, then restart open sessions:
